@@ -1,0 +1,41 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Лучшее за месяц</h1>
+    <p class="sort-info">Игры отсортированы по рейтингу (по возрастанию)</p>
+</div>
+
+<div class="games-grid">
+    {% for game in games %}
+    <div class="game-card">
+        {% if game.cover_url %}
+        <img src="{{ game.cover_url }}" alt="{{ game.title }}" class="game-cover">
+        {% elif game.cover %}
+        <img src="{{ game.cover.url }}" alt="{{ game.title }}" class="game-cover">
+        {% else %}
+        <div class="no-image">Нет изображения</div>
+        {% endif %}
+        
+        <div class="game-info">
+            <h3>{{ game.title }}</h3>
+            <p class="genre">Жанр: {{ game.genre }}</p>
+            <p class="rating">Рейтинг: <span class="rating-value">{{ game.rating }}</span> / 10</p>
+            <p class="game-type">Тип: {{ game.get_game_type_display }}</p>
+            
+            <div class="game-actions">
+                <a href="{% url 'game_detail' game.id %}" class="btn">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-message">
+        <p>Игр пока нет</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="back-link">
+    <a href="{% url 'index' %}" class="btn btn-secondary">← Вернуться на главную</a>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<div class="game-detail">
+    <h1>{{ game.title }}</h1>
+    
+    <div class="game-info">
+        {% if game.cover_url %}
+        <img src="{{ game.cover_url }}" alt="{{ game.title }}" class="detail-cover">
+        {% endif %}
+        
+        <div class="info-text">
+            <p><strong>Жанр:</strong> {{ game.genre }}</p>
+            <p><strong>Рейтинг:</strong> {{ game.rating }} / 10</p>
+            <p><strong>Тип игры:</strong> {{ game.get_game_type_display }}</p>
+            
+            {% if game.game_type == 'video' %}
+                <h3>Системные требования:</h3>
+                <p>{{ game.system_requirements }}</p>
+            {% else %}
+                <h3>Длительность партии:</h3>
+                <p>{{ game.game_duration }}</p>
+            {% endif %}
+            
+            <h3>Описание:</h3>
+            <p>{{ game.description }}</p>
+            
+            <h3>Отзывы:</h3>
+            {% if game.reviews.all %}
+                {% for review in game.reviews.all %}
+                <div class="review">
+                    <p><strong>{{ review.user.username }}</strong> - Оценка: {{ review.rating }}/10</p>
+                    <p>{{ review.text }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Отзывов пока нет</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{% url 'index' %}" class="btn">Вернуться к каталогу</a>
+</div>
+{% endblock %}
